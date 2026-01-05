@@ -293,7 +293,35 @@ class ChatGoogleOpenAI(ChatGoogleGenerativeAI):
 
 # 支持的模型列表
 GOOGLE_OPENAI_MODELS = {
-    # Gemini 2.5 系列 - 最新验证模型
+    # Gemini 3 系列 - 最新预览版 (2025年1月知识截点)
+    "gemini-3-flash-preview": {
+        "description": "Gemini 3 Flash Preview - Pro级智能+Flash速度，100万上下文",
+        "context_length": 1000000,
+        "output_tokens": 64000,
+        "supports_function_calling": True,
+        "recommended_for": ["高性价比分析", "复杂推理", "快速响应"],
+        "pricing": {"input": 0.50, "output": 3.00},  # USD per 1M tokens
+        "knowledge_cutoff": "2025-01"
+    },
+    "gemini-3-pro-preview": {
+        "description": "Gemini 3 Pro Preview - 最强推理能力，100万上下文",
+        "context_length": 1000000,
+        "output_tokens": 64000,
+        "supports_function_calling": True,
+        "recommended_for": ["复杂推理", "专业分析", "高质量输出"],
+        "pricing": {"input": 2.00, "output": 12.00},  # USD per 1M tokens (<200k)
+        "knowledge_cutoff": "2025-01"
+    },
+    "gemini-3-pro-image-preview": {
+        "description": "Gemini 3 Pro Image Preview - 最强图像生成模型",
+        "context_length": 65000,
+        "output_tokens": 32000,
+        "supports_function_calling": True,
+        "recommended_for": ["图像生成", "图像编辑", "多模态分析"],
+        "pricing": {"input": 2.00, "output_image": 0.134},  # USD
+        "knowledge_cutoff": "2025-01"
+    },
+    # Gemini 2.5 系列 - 稳定版本
     "gemini-2.5-pro": {
         "description": "Gemini 2.5 Pro - 最新旗舰模型，功能强大 (16.68s)",
         "context_length": 32768,

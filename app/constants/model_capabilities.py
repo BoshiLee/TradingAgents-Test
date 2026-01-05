@@ -322,6 +322,32 @@ DEFAULT_MODEL_CAPABILITIES: Dict[str, Dict[str, Any]] = {
         "description": "Gemini 2.5 Flash Lite，轻量预览版"
     },
 
+    # ==================== Google Gemini 3 (Preview) ====================
+    "gemini-3-flash-preview": {
+        "capability_level": 4,
+        "suitable_roles": [ModelRole.BOTH],
+        "features": [ModelFeature.TOOL_CALLING, ModelFeature.LONG_CONTEXT, ModelFeature.REASONING, ModelFeature.FAST_RESPONSE],
+        "recommended_depths": ["标准", "深度", "全面"],
+        "performance_metrics": {"speed": 5, "cost": 4, "quality": 5},
+        "description": "Gemini 3 Flash Preview，Pro级智能+Flash速度，100万上下文"
+    },
+    "gemini-3-pro-preview": {
+        "capability_level": 5,
+        "suitable_roles": [ModelRole.DEEP_ANALYSIS],
+        "features": [ModelFeature.TOOL_CALLING, ModelFeature.LONG_CONTEXT, ModelFeature.REASONING],
+        "recommended_depths": ["深度", "全面"],
+        "performance_metrics": {"speed": 3, "cost": 2, "quality": 5},
+        "description": "Gemini 3 Pro Preview，最强推理能力，100万上下文"
+    },
+    "gemini-3-pro-image-preview": {
+        "capability_level": 4,
+        "suitable_roles": [ModelRole.BOTH],
+        "features": [ModelFeature.TOOL_CALLING, ModelFeature.REASONING, ModelFeature.VISION],
+        "recommended_depths": ["标准", "深度"],
+        "performance_metrics": {"speed": 3, "cost": 3, "quality": 5},
+        "description": "Gemini 3 Pro Image Preview，最强图像生成模型"
+    },
+
     # ==================== 月之暗面 (Moonshot) ====================
     "moonshot-v1-8k": {
         "capability_level": 2,
